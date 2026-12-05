@@ -11,6 +11,57 @@ detail.
 
 ---
 
+## v0.6.5
+
+An accessibility and maintenance release. Its one change you can notice is for
+people who use speech-input software or a screen reader: four controls now
+have spoken names that match the text drawn on screen. Everything else is
+routine library updates. Upgrade at your next convenient window; nothing here
+is urgent.
+
+### Why this release
+
+- **Voice control could not reliably name four controls.** Speech-input users
+  activate a control by saying what they see on it (WCAG 2.5.3, Label in
+  Name). On four controls, what was drawn did not match the control's
+  accessible name, so saying it could fail:
+  - The table pager's **Previous** button showed "Prev". It now shows
+    "‹ Previous".
+  - The **IPEDS Oracle** brand link was read as "IPEDSOracle". It now has
+    real spaces.
+  - The **Admin tabs** with a count badge were read as "Users3" or
+    "Skills99+". Their names now repeat the badge, for example
+    "Skills, 99+ awaiting attention".
+  - The **account menu** button showed your initials but its name didn't
+    start with them. It now does ("JD, account menu, …"), and the count
+    badge beside it still opens the menu when clicked.
+- **Our accessibility test gate is current again.** v0.6.4 had to hold the
+  axe-core checker at 4.13 because 4.14 turned on the rule that found the
+  problems above. With them fixed, the checker is on 4.14, so later releases
+  are tested against it.
+
+### Read this before upgrading
+
+- **No schema change.** `app.db` stays at migration 39, so this upgrades and
+  rolls back cleanly to v0.6.4.
+- **Tagging wipes the answer cache once.** `APP_VERSION` is the cache's version
+  key, so the first boot answers repeat questions fresh instead of instantly.
+  Expected, one time, no action.
+
+### What else changed
+
+- **Server libraries, routine:** email-validator 2.4.0, numpy 2.5.5,
+  python-multipart 0.0.34 and resend 2.56.3. None of them fixes a published
+  vulnerability.
+- **Web frontend, routine:** rebuilt with Vite 8.4 and react-router 8.5.3 and
+  recharts 3.11.3.
+- **Build-time tooling only:** cross-spawn 7.1.2 and minimatch 11.0.10 fix one
+  critical, two high and one low advisory (Dependabot alerts #28–#31). They
+  come in only through the code linter and are not in the published image;
+  the critical and high ones affect Windows only. You'll see them closed on
+  the repository's Security tab, but they never reached a running
+  deployment.
+
 ## v0.6.4
 
 A security release. It changes no application code: it updates libraries the
