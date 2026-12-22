@@ -126,7 +126,10 @@ fi
 #   uv tool install pip-audit   # or: pipx install pip-audit
 if command -v pip-audit >/dev/null 2>&1; then
   step "Dependency audit: pip-audit (backend/requirements.lock)"
+  # The ignore matches CI's; see the comment on "Audit the shipped lockfile" in
+  # .github/workflows/ci.yml for why, and when to remove it.
   pip-audit --no-deps --strict --progress-spinner=off \
+    --ignore-vuln GHSA-rr9w-vmjp-9cg9 \
     -r "$REPO_ROOT/backend/requirements.lock" \
     || fail "pip-audit (vulnerable dependency)"
 else
