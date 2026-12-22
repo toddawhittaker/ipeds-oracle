@@ -11,6 +11,51 @@ detail.
 
 ---
 
+## v0.6.6
+
+A maintenance release. It changes no application code: it updates the
+libraries the image ships with and the tools that build and test it. One of
+those updates clears a batch of published vulnerabilities, but none of them
+can be reached from outside a running deployment, so upgrade at your next
+convenient window; nothing here is urgent.
+
+### Why this release
+
+- **filelock 4.7.0** (from 4.2.4) clears 30 published advisories, all rated
+  low. filelock is in the image only because `huggingface-hub` uses it to lock
+  the embedding-model download cache. Every advisory needs another local user
+  who can plant or remove lock files in a shared directory, which a
+  single-user container does not have, and none of them can be triggered over
+  the network.
+- **es-toolkit 1.54.0** (from 1.49.0) fixes a high-rated advisory
+  (GHSA-mc5p-3gj7-h877) in its `template` function. es-toolkit ships in the
+  web frontend because the charts library, recharts, uses it, but recharts
+  never calls `template`, so the flawed code was never in the browser bundle.
+
+### Read this before upgrading
+
+- **No schema change.** `app.db` stays at migration 39, so this upgrades and
+  rolls back cleanly to v0.6.5.
+- **Tagging wipes the answer cache once.** `APP_VERSION` is the cache's version
+  key, so the first boot answers repeat questions fresh instead of instantly.
+  Expected, one time, no action.
+
+### What else changed
+
+- **Server libraries, routine:** joserfc 1.8.0, mcp 2.4.0 and pydantic 2.14.4
+  (with pydantic-core 2.50.5). None of them fixes a published vulnerability.
+- **Web frontend, routine:** react-router 8.5.5 and sql-formatter 15.10.1, and
+  rebuilt with Vite 8.4.4.
+- **One advisory is waiting on an upstream fix.** pillow 13.0.0, which
+  arrives through the embedding library, has a moderate advisory
+  (GHSA-rr9w-vmjp-9cg9, a crash in `ImageMath` division) published on
+  2026-12-22 with no fixed release yet. The app never imports pillow, so the
+  dependency audit ignores that one advisory until pillow ships a fix.
+- **Build-time tooling only, not in the published image:** semver 6.3.2
+  (fixes a moderate advisory under the code linter), Playwright 1.66.1 with
+  its matching CI container, TypeScript 7.1.2, ESLint 10.17.0, jsdom 31.3.0,
+  ruff 0.17.7, coverage 7.18.0 and CodeQL action 4.39.7.
+
 ## v0.6.5
 
 An accessibility and maintenance release. Its one change you can notice is for
