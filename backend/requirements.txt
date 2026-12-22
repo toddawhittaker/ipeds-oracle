@@ -4,22 +4,22 @@
 #   pip-compile --generate-hashes --output-file requirements.lock requirements.txt
 fastapi>=0.141.1
 uvicorn[standard]>=0.54.0
-pydantic>=2.13.5
+pydantic>=2.14.4
 pydantic-settings>=2.15.0
 httpx>=0.28.1
 python-multipart>=0.0.34
 itsdangerous>=2.2
-resend>=2.56.2
+resend>=2.56.3
 fastembed>=0.9.1
 numpy>=2.5.5
 email-validator>=2.4.0
-mcp>=2.2.0
+mcp>=2.3.0
 authlib>=1.9.1
 # Imported directly by app/oidc.py (JWKS parsing + id_token signature) and by
 # tests/fakeidp.py. They arrive via authlib today, but "we import it" is what
 # decides whether a dependency is declared: authlib shipped its own authlib.jose
 # until recently, so the day it changes JOSE backends an undeclared joserfc
 # becomes ModuleNotFoundError at import of app/oidc.py.
-joserfc>=1.7.7
+joserfc>=1.8.0
 cryptography>=50.0.2
 ldap3>=2.9.1

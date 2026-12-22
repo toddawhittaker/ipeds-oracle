@@ -179,8 +179,14 @@ jobs:
       # rather than passing quietly. A finding fails the job (and the merge); the
       # fix is to regenerate the lock, and --ignore-vuln is the documented escape
       # hatch for an advisory with no fixed version yet.
+      #
+      # Ignored: GHSA-rr9w-vmjp-9cg9 (CVE-2026-137940, moderate, 2026-12-22), a
+      # crash in pillow's ImageMath integer division and modulo. pillow 13.0.0 is
+      # the latest release and no fixed version exists yet. pillow comes in only
+      # through fastembed, and backend/app never imports PIL or ImageMath. Remove
+      # this ignore (here and in scripts/run_ci_local.sh) once pillow ships a fix.
       - name: Audit the shipped lockfile
-        run: pip-audit --no-deps --strict --progress-spinner=off -r backend/requirements.lock
+        run: pip-audit --no-deps --strict --progress-spinner=off --ignore-vuln GHSA-rr9w-vmjp-9cg9 -r backend/requirements.lock
 
   backend:
     name: Backend suites (guards · hardening · backend · security)
